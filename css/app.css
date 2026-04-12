@@ -2,25 +2,27 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body{
+    background: #faf8e8;
 }
 
 .gallery-container {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    font-family: sans-serif;
+    align-items: center;    
     margin-top: 50px;
 }
 
 .image-box {
     width: 500px;
     height: 350px;
-    border: 2px solid #ddd;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    background-color: #f9f9f9;
     border-radius: 8px;
 }
 
@@ -34,12 +36,12 @@ img {
 }
 
 /* A utility class to hide the image during the swap */
-img .fade-out {
+img.fade-out {
     opacity: 0;
 }
 
 .controls {
-    margin-top: 20px;
+    margin-top: 10px;
 }
 
 button {
@@ -48,12 +50,12 @@ button {
     cursor: pointer;
     margin: 0 10px;
     border: none;
-    background-color: #007bff;
+    background-color: #6baff7;
     color: white;
     border-radius: 5px;
     transition: background-color 0.3s;
 }
 
 button:hover {
-    background-color: #0056b3;
+    background-color: #4f80b4;
 }

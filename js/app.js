@@ -1,13 +1,14 @@
 // List of image URLs
 const images = [
-    "../images/12.jpg",
-    "../images/20.jpg",
-    "../images/30.jpg",
-    "../images/50.jpg",
-    "../images/70.jpg",
-    "../images/80.jpg",
-    "../images/90.jpg",
-    "../images/110.jpg"
+    "../images/butterfly.jpg",
+    "../images/eagle.jpg",
+    "../images/horses.jpg",
+    "../images/landscape.jpg",
+    "../images/leopard.jpg",
+    "../images/mountain.jpg",
+    "../images/nature.jpeg",
+    "../images/rays.jpg",
+    "../images/sunset.jpeg"
 ];
 
 let currentIndex = 0;
@@ -17,20 +18,21 @@ const nextBtn = document.getElementById('nextBtn');
 
 // Function to update the image on screen
 function updateImage() {
-    // Step 1: Add the fade-out class (starts the 0.5s transition)
+    // Step 1: Add the fade-out class to start the fade-out transition
     imgElement.classList.add('fade-out');
 
     // Step 2: Wait for the image to become invisible (matching your CSS timing)
-    setTimeout(() => {
-        // Change the source while the image is hidden
-        imgElement.src = images[currentIndex];
-
+    setTimeout(() => { 
         // Step 3: Once the new image starts loading, remove the class to fade back in
         // If you remove the .fade-out class too early, the browser might show a "blank" box or a loading icon while the new image downloads. img.onload ensures the new image is ready before it starts fading back into view.
         imgElement.onload = () => {
             imgElement.classList.remove('fade-out');
         };
-    }, 300); // 300ms is a sweet spot for a 0.5s transition
+
+        // Change the source while the image is hidden
+        imgElement.src = images[currentIndex];
+        imgElement.alt = "Gallery Image " + (currentIndex + 1);
+    }, 500); 
 }
 
 
@@ -67,4 +69,9 @@ nextBtn.addEventListener('click', () => {
 prevBtn.addEventListener('click', () => {
     currentIndex = (currentIndex - 1 + images.length) % images.length;
     updateImage();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === "ArrowLeft") prevBtn.click();
+    if (e.key === "ArrowRight") nextBtn.click();
 });
